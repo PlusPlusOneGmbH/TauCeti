@@ -4,7 +4,7 @@
 Name : extParStack
 Author : wieland@plusplus.one
 Saveorigin : TauCeti_PresetSystem.toe
-Saveversion : 2025.32460
+Saveversion : 2025.33070
 Info Header End'''
 
 
@@ -38,8 +38,6 @@ class extParStack:
 		# The component to which this extension is attached
 		self.ownerComp = ownerComp
 
-
-		self.fadeable = ['Float', 'Int', 'XYZ', 'RGB', 'XY', 'RGBA', 'UV', 'UVW']
 		self.fade_types = ["fade", "startsnap", "endsnap"]
 		self.stack_table = self.ownerComp.op('stack_table')
 
@@ -69,9 +67,11 @@ class extParStack:
 			return self.ownerComp.op("Stack_RepoMaker").Repo.relativePath( operator )
 		return operator.path
 
+	def Is_Fadeable(self, par:Par):
+		return isinstance( par.default, (float, int))
+
 	def get_fade_type(self, par:Par):
-		if isinstance( par.default, (float, int)): return "fade"
-		# if par.style in self.fadeable: return 'fade'
+		if self.Is_Fadeable( par ): return "fade"
 		return  'startsnap'
 
 	def get_op_from_path(self, path):
