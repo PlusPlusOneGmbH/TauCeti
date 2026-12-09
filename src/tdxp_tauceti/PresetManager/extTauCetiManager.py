@@ -2,7 +2,7 @@
 Name : extTauCetiManager
 Author : wieland@plusplus.one
 Saveorigin : TauCeti_PresetSystem.toe
-Saveversion : 2025.32460
+Saveversion : 2025.33230
 Info Header End'''
 
 from td import * # pyright: ignore[reportMissingImports]
@@ -13,9 +13,9 @@ from typing import  TYPE_CHECKING, Any, cast
 
 
 if TYPE_CHECKING:   
-	from tdpTauCeti.Tweener.extTweener import extTweener
-	from tdpTauCeti.Tweener.TweenObject import _tween
-	from tdpTauCeti.Tweener.curves.extCurve import available_curves
+	from tdxp_tauceti.Tweener.extTweener import extTweener
+	from tdxp_tauceti.Tweener.TweenObject import _tween
+	from tdxp_tauceti.Tweener.curves.extCurve import available_curves
 else:
 	extTweener = Any
 	_tween = Any
@@ -90,7 +90,10 @@ TDFunctions = op.TDModules.mod.TDFunctions # pyright: ignore[reportAttributeAcce
 import uuid
 from copy import copy
 from os import environ
-from pathlib import Path
+
+
+from tdx_touchutilcollection.ensure import ensure_global_tdxp
+from tdxp_tauceti import Tweener
 
 
 class extTauCetiManager:
@@ -103,19 +106,7 @@ class extTauCetiManager:
 		
 		self.logger 			= self.ownerComp.op("logger")
 		
-		try:
-			#from tdpTauCeti.Tweener import ToxFile as TweenerToxFile
-			#self.tweener	= cast(extTweener, ensure_external(TweenerToxFile, "TAUCETI_TWEENER"))
-			from touchutilcollection.ensure import ensure_global_tdp
-			from tdpTauCeti import Tweener
-			self.Tweener = ensure_global_tdp( Tweener, cast_as=Tweener.Typing )
-			self.logger.Log("Importing via TUC")
-			
-		except ModuleNotFoundError:
-			self.Tweener:extTweener = self.ownerComp.op("remote_dependency").GetGlobalComponent()
-			# We will use this as a fallback still for folks not using state of the art packagaging technology
-			# brought to you in 3D
-			self.logger.Log("Imported from RemoteDependency")
+		self.Tweener = ensure_global_tdxp( Tweener, cast_as = Tweener.Typing )
 
 		self.preview:TOP 		= self.ownerComp.op("previews")
 		
@@ -143,7 +134,7 @@ class extTauCetiManager:
 		"""
 			Returns a list of all available curves that are selectable.
 		"""
-		return self.Tweener.op("curves").Curves
+		return self.Tweener.op("curves").Curves # type: ignore
 
 	@property
 	def CurvesParMenu(self):

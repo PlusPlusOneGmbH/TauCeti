@@ -2,10 +2,11 @@
 Name : extTweenChop
 Author : wieland@plusplus.one
 Saveorigin : TauCeti_PresetSystem.toe
-Saveversion : 2025.32460
+Saveversion : 2025.33230
 Info Header End'''
 
-from touchutilcollection.ensure import ensure_global_tdp
+
+from tdx_touchutilcollection.ensure import ensure_global_tdxp
 from tdxp_tauceti import Tweener
 
 class extTweenChop:
@@ -18,12 +19,12 @@ class extTweenChop:
 
 		self.constant = self.ownerComp.opex("constant1").asType( constantCHOP )
 		self.Reset()
-		self.Tweener = ensure_global_tdp( Tweener, cast_as = Tweener.Typing )
+		self.Tweener = ensure_global_tdxp( Tweener, cast_as = Tweener.Typing )
 
 	@property
 	def CurvesParMenu(self):
 		return tdu.ParMenu(
-			self.Tweener.op("curves").Curves
+			self.Tweener.op("curves").Curves # type: ignore
 		)
 
 	def Reset(self):

@@ -45,12 +45,12 @@ wheels = [
 ]
 
 [[package]]
-name = "tdp-touchutilcollection"
-version = "0.7.3"
+name = "tdx-touchutilcollection"
+version = "0.9.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/00/3d/526aca5e38c61e3a2c956bf17a37b8d3cc7b053168e6994680e27bff5805/tdp_touchutilcollection-0.7.3.tar.gz", hash = "sha256:be7340e0eaa73f5d9e79a992c7eb552c3e007afff1729647dcf3c0cd36f58196", size = 12690, upload-time = "2026-03-13T10:14:14.588Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a4/36/52421b0f2b5d74dd4ba4e0e06fa0738e57b4c625e147e2dac0edf368d61b/tdx_touchutilcollection-0.9.0.tar.gz", hash = "sha256:2a1689ed051701f80352926f2a2a6cdfa0503dabd86ac102f9f69563c2b8e87b", size = 16341, upload-time = "2026-12-09T17:57:38.213Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/99/af/d7183bc745ecbee79868e7843c7c455b67adde982fa52e723594c466c47d/tdp_touchutilcollection-0.7.3-py3-none-any.whl", hash = "sha256:d489ad463b34def75fa2f3c6bc0a04d0e4e0ca27aba613b9651cbd01646866f4", size = 17249, upload-time = "2026-03-13T10:14:13.365Z" },
+    { url = "https://files.pythonhosted.org/packages/c0/1e/7ded3f9f08d459693b297d16de3da41dd3b870dde687ce1fe0d21db88545/tdx_touchutilcollection-0.9.0-py3-none-any.whl", hash = "sha256:63532814d07b42ab770040373cc5cbaef1948f5adaabe26004eeb798910807aa", size = 19606, upload-time = "2026-12-09T17:57:37.273Z" },
 ]
 
 [[package]]
@@ -58,7 +58,7 @@ name = "tdxp-tauceti"
 version = "5.1.15"
 source = { editable = "." }
 dependencies = [
-    { name = "tdp-touchutilcollection" },
+    { name = "tdx-touchutilcollection" },
 ]
 
 [package.dev-dependencies]
@@ -67,7 +67,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "tdp-touchutilcollection", specifier = ">=0.7.3" }]
+requires-dist = [{ name = "tdx-touchutilcollection", specifier = ">=0.9.0" }]
 
 [package.metadata.requires-dev]
 dev = [{ name = "monkeybrain", specifier = ">=0.3.4" }]
