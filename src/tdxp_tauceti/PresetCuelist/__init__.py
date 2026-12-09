@@ -6,17 +6,19 @@ Saveversion : 2025.32460
 Info Header End'''
 
 from pathlib import Path
-ToxFile = Path( Path(  __file__ ).parent, "PresetCuelist.tox" )
-DefaultGlobalOpShortcut = "TAUCETI_PRESETCUELIST"
+
+File = Path( Path(  __file__ ).parent, "PresetCuelist.tox" )
+
+Default_Global_Op_Shortcut  = "TAUCETI_PRESETCUELIST"
 
 
 from typing import TYPE_CHECKING, Union
 if TYPE_CHECKING:
     from .extCuelist import extCuelist
-    class Typing(baseCOMP, extCuelist):
+    class Typing(extCuelist):
         pass
 else:
     class Typing:
         pass
-
-__all__ = ["ToxFile", "Typing"]
+    
+__all__ = ["File", "Typing", "Default_Global_Op_Shortcut"]

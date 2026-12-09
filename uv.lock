@@ -45,25 +45,6 @@ wheels = [
 ]
 
 [[package]]
-name = "tdp-tauceti"
-version = "5.1.15"
-source = { editable = "." }
-
-[package.dev-dependencies]
-dev = [
-    { name = "monkeybrain" },
-    { name = "tdp-touchutilcollection" },
-]
-
-[package.metadata]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "monkeybrain", specifier = ">=0.3.4" },
-    { name = "tdp-touchutilcollection", specifier = ">=0.7.3" },
-]
-
-[[package]]
 name = "tdp-touchutilcollection"
 version = "0.7.3"
 source = { registry = "https://pypi.org/simple" }
@@ -71,6 +52,25 @@ sdist = { url = "https://files.pythonhosted.org/packages/00/3d/526aca5e38c61e3a2
 wheels = [
     { url = "https://files.pythonhosted.org/packages/99/af/d7183bc745ecbee79868e7843c7c455b67adde982fa52e723594c466c47d/tdp_touchutilcollection-0.7.3-py3-none-any.whl", hash = "sha256:d489ad463b34def75fa2f3c6bc0a04d0e4e0ca27aba613b9651cbd01646866f4", size = 17249, upload-time = "2026-03-13T10:14:13.365Z" },
 ]
+
+[[package]]
+name = "tdxp-tauceti"
+version = "5.1.15"
+source = { editable = "." }
+dependencies = [
+    { name = "tdp-touchutilcollection" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "monkeybrain" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "tdp-touchutilcollection", specifier = ">=0.7.3" }]
+
+[package.metadata.requires-dev]
+dev = [{ name = "monkeybrain", specifier = ">=0.3.4" }]
 
 [[package]]
 name = "toml"

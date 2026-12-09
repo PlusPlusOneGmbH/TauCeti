@@ -2,21 +2,20 @@
 Name : __init__
 Author : Wieland PlusPlusOne@AMB-ZEPH15
 Saveorigin : TauCeti_PresetSystem.toe
-Saveversion : 2023.12000
+Saveversion : 2025.32460
 Info Header End'''
+
 from pathlib import Path
-ToxFile = Path( Path(  __file__ ).parent, "Tweener.tox" )
-DefaultGlobalOpShortcut = "TAUCETI_TWEENER"
+File = Path( Path(  __file__ ).parent, "PresetChopMapper.tox" )
+Default_Global_Op_Shortcut = "TAUCETI_PRESETCHOPMAPPER"
 
 
 from typing import TYPE_CHECKING
-
 if TYPE_CHECKING:
-    from .extTweener import extTweener
-    class Typing(baseCOMP, extTweener):
+    class Typing(baseCOMP):
         pass
 else:
     class Typing:
         pass
-    
-__all__ = ["ToxFile", "Typing"]
+
+__all__ = ["File", "Typing", "Default_Global_Op_Shortcut"]

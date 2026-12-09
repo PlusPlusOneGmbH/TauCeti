@@ -12,7 +12,7 @@ from typing import cast, Union, TYPE_CHECKING, Any
 
 # Recommend using the TYPE_CHECKING route here 
 
-from tdpTauCeti import Tweener
+from tdxp_tauceti import Tweener
 
 # Typing Definitions
 

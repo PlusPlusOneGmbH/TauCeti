@@ -6,7 +6,7 @@ Saveversion : 2025.32460
 Info Header End'''
 
 from touchutilcollection.ensure import ensure_global_tdp
-from tdpTauCeti import Tweener
+from tdxp_tauceti import Tweener
 
 class extTweenChop:
 	"""

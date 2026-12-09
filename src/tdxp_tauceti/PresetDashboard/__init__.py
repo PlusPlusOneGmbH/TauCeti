@@ -6,18 +6,17 @@ Saveversion : 2025.32460
 Info Header End'''
 
 from pathlib import Path
-
-ToxFile = Path( Path(  __file__ ).parent, "TweenCHOP.tox" )
-DefaultGlobalOpShortcut = "TAUCETI_TWEENCHOP"
+File = Path( Path(  __file__ ).parent, "PresetDashboard.tox" )
+Default_Global_Op_Shortcut = "TAUCETI_PRESETDASHBOARD"
 
 
 from typing import TYPE_CHECKING, Union
 if TYPE_CHECKING:
-    from .extTweenChop import extTweenChop
-    class Typing(baseCOMP, extTweenChop):
+    from .extDashboard import extDashboard
+    class Typing( extDashboard ):
         pass
 else:
     class Typing:
         pass
 
-__all__ = ["ToxFile", "Typing"]
+__all__ = ["File", "Typing", "Default_Global_Op_Shortcut"]
